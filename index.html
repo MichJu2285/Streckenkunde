@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v2 build 2026-11-26f: U100 – Statistik-Label „Baureihen (Tage wo gefahren)" statt „Anzahl Diensttage mit Fahrt" (Jürgen-Wunsch) – Cache-Buster -->
+<!-- v2 build 2026-12-05a: U101 – Fahrtenkette Laim Rbf ↔ Pasing Bbf: eigener Regelweg (91 → 1037) statt Hbf-Spiegelung mit doppelter 107 (Jürgen-Fehlermeldung 05.12.2026) – Cache-Buster -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -375,6 +375,15 @@ var ROUTES = [
   { id: "o_aug", start: "muenchen_ost", ziel: "augsburg", n: "via Laim (oft gefahren)", d: true, secs: ["S50/1", "S51", "S91", "S1/1"], alws: ["o_landsberger", "o_fhb"], opts: [] },
   { id: "o_mlr", start: "muenchen_ost", ziel: "laim_rbf", n: "via München Süd → 51", nr: "via 51 → München Süd", d: true, secs: ["S50/1", "S51"], alws: [], opts: [] },
   { id: "o_mpb", start: "muenchen_ost", ziel: "pasing_bbf", n: "via Laim → 91 → 1037", nr: "via 1037 → 91 → Laim", d: true, secs: ["S50/1", "S51", "S91", "S1037"], alws: ["o_landsberger", "o_fhb"], opts: [] },
+
+  /* ===== Start München-Laim Rbf (Fahrtenkette) =====
+     U101 (05.12.2026): Laim Rbf → Pasing Bbf war nicht definiert – der Fallback
+     baute über die Hbf-Spiegelung + Anschließbein eine doppelte 107 in die Kette.
+     Kdg-Liste: Süd 91 & 1037 (MLR–MPB via MPG, MP). Gegenrichtung Pasing Bbf →
+     Laim Rbf (1037 → 91) entsteht automatisch über die Spiegelung (Grundregel
+     beide Richtungen). Keine ALW: Die Augsburg-Linie (M6) führt von MPB aus
+     Richtung Hbf, nicht nach Laim. */
+  { id: "mlr_mpb", start: "laim_rbf", ziel: "pasing_bbf", n: "Regelweg (91 → 1037)", nr: "Regelweg (1037 → 91)", d: true, secs: ["S91", "S1037"], alws: [], opts: [] },
 
   /* ===== Start Stuttgart (Fahrtenkette) ===== */
   { id: "st_mah", start: "stuttgart", ziel: "mannheim", n: "Regelweg via Stuttgart Nordbahnhof", d: true, secs: ["S310/1", "S310/2"], alws: [], opts: [] },
